@@ -28,7 +28,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
       # Reuse the Next.js build cache between runs. Keyed by lockfile and app source, so a change to either starts cold.
       - name: Cache Next.js build output
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: apps/web/.next/cache
           key: nextjs-${{ runner.os }}-${{ matrix.node-version }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('apps/web/**/*.{ts,tsx,js,jsx,mjs,css,json}') }}
@@ -61,7 +61,7 @@ jobs:
         id: playwright-version
         run: echo "version=$(pnpm exec playwright --version)" >> "$GITHUB_OUTPUT"
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
