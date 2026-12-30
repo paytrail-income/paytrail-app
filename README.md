@@ -52,7 +52,6 @@ the page URL. CSV and PDF files are made in your browser.
 - Currencies NGN, KES, GHS, INR, BRL and EUR.
 - Combining several addresses into one statement.
 - Saving changed labels: they reset when you reload.
-- A layout built for phones (the table scrolls sideways for now).
 - Koinly and QuickBooks exports, and translated statements.
 - The PDF cannot show memos written in non-Latin alphabets.
 
