@@ -93,7 +93,9 @@ export function App() {
   const statement = result && withLabels(result, changes);
   const rows = statement?.entries.filter((e) => filter === 'all' || e.label === filter) ?? [];
   const income = statement && incomeTotals(statement.entries);
-  const fileName = statement ? `paytrail-${statement.from}-to-${statement.to}` : '';
+  const fileName = statement
+    ? `paytrail-${statement.address.slice(0, 4)}-${statement.address.slice(-4)}-${statement.from}-to-${statement.to}`
+    : '';
 
   return (
     <main>
