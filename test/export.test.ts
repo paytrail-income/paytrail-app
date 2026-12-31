@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { csvCell, toCsv } from '../src/csv';
-import { toPdf } from '../src/pdf';
+import { memoForPdf, safePdfText, toPdf } from '../src/pdf';
 import { incomeTotals, money, shortAmount, withLabels } from '../src/statement';
 import type { Entry, Statement } from '../src/types';
 
@@ -80,5 +80,17 @@ describe('PDF', () => {
     expect(pdf).toContain('/tx/abc123');
     expect(pdf).toContain('/tx/def456');
     expect(pdf).toContain('not tax advice');
+  });
+
+  it('keeps Cyrillic, Greek, and Vietnamese memo text readable', () => {
+    const memo = 'Привет Δοκιμή Xin chào';
+    expect(safePdfText(memo)).toBe(memo);
+    expect(memoForPdf(entry({ memo }))).toBe(memo);
+    expect(toPdf(statement([entry({ memo })])).output()).toContain('/NotoSans');
+  });
+
+  it('uses a clear replacement for scripts the PDF font does not cover', () => {
+    expect(safePdfText('付款')).toBe('[see transaction]');
+    expect(memoForPdf(entry({ memo: 'مرحبا' }))).toBe('[see transaction]');
   });
 });
